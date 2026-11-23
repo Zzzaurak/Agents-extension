@@ -1,20 +1,29 @@
 # 页面、状态与 API 模式
 
-## 复杂页面保留可见骨架
+## 路由指向实际页面目录
+
+使用代码注册路由的项目可以按下例组织。`src/routes.tsx` 为根路由 `/` 导入 `./pages/Home`，为 `/reports/work` 导入 `./pages/WorkReport`。根组件提供应用布局。
 
 ```text
 src/
+  main.tsx                    # 应用启动
+  routes.tsx                  # 注册 URL 与页面入口
   components/ui/              # 通用 UI 基元
-  pages/WorkReport/
-    index.tsx                 # 组合筛选区、汇总区和记录列表
-    useWorkReport.ts          # 页面共享查询与交互
-    buildReportRows.ts        # 响应数据和筛选条件 → 展示行
-    ReportFilters.tsx
-    ReportSummary.tsx
-    ReportResults.tsx
+  pages/
+    Home/
+      index.tsx               # 单文件页面
+    WorkReport/
+      index.tsx               # 组合筛选区、汇总区和记录列表
+      useWorkReport.ts        # 页面共享查询与交互
+      buildReportRows.ts      # 响应数据和筛选条件 → 展示行
+      ReportFilters.tsx
+      ReportSummary.tsx
+      ReportResults.tsx
 ```
 
-入口可以调用 `useWorkReport()` 得到请求状态与筛选条件，再用 `buildReportRows(records, filters)` 算出结果区需要的数据。页面共享逻辑放在页面层。只有内部复杂度明显增加的区域才拆子目录，单一职责的小页面可留在一个组件文件中。
+入口可以调用 `useWorkReport()` 得到请求状态与筛选条件，再用 `buildReportRows(records, filters)` 算出结果区需要的数据。单一职责的小页面只需要目录内的入口文件。
+
+若修改的页面目前是 `src/WorkReport.tsx`，将实现与专用模块移入 `src/pages/WorkReport/`，同步改掉常规导入、懒加载路径和已有测试引用。框架使用固定文件路由目录时，在对应路由段组织入口和专用实现，保留框架要求的路由文件名。
 
 ## 核心数据和快照
 
