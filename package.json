@@ -28,6 +28,11 @@
     "project-storage/react-frontend-design/SKILL.md",
     "project-storage/react-frontend-design/agents/openai.yaml",
     "project-storage/react-frontend-design/references/*.md",
+    "codex-delegator/plugin.json",
+    "codex-delegator/README.md",
+    "codex-delegator/assets/",
+    "codex-delegator/rules/",
+    "codex-delegator/skills/",
     "README.md"
   ],
   "engines": {

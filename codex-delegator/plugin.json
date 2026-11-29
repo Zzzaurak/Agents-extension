@@ -1,0 +1,13 @@
+{
+  "name": "codex-delegator",
+  "displayName": "Codex Delegator",
+  "version": "0.1.0",
+  "description": "通过本机官方 Codex CLI 委派编码和只读审查，先查阅相关原生会话，再按中文验收编号独立复验。",
+  "author": "ao",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "帮我把这个功能做完整，顺便把边界情况、调用方和测试都补齐",
+    "先查这个项目的 Codex 历史，找到对应会话后继续实现并复验",
+    "让 Codex 只读审查当前未提交改动，给我中文结论和对应证据"
+  ]
+}

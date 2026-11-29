@@ -6,6 +6,7 @@ Personal Codex extensions, standalone skills, and a linked literature workflow p
 
 - `mineru-pdf-router`: a Codex plugin that routes PDF/document parsing through MinerU and exposes an MCP tool for Markdown extraction.
 - `opencode-delegator`: a Codex plugin that delegates explicit text-heavy routine work to the local `opencode` CLI through MCP.
+- `codex-delegator`: an Antigravity plugin that lets Gemini act as a Chinese tech lead, requirement expander, and diff/test auditor driving the official local `codex` CLI (`codex exec` / `codex exec resume`).
 - `codex-study-mode`: a standalone Codex skill for staged Chinese teaching and literature-project-based learning.
 - `project-storage`: standalone skills for [Python project design](project-storage/python-project-design/SKILL.md) and [React frontend design](project-storage/react-frontend-design/SKILL.md).
 - `research-literature-pipeline`: a Git submodule for the literature workflow repo.
@@ -22,22 +23,25 @@ Install selected items:
 
 ```bash
 npx github:Zzzaurak/Agents-extension install mineru-pdf-router opencode-delegator
+npx github:Zzzaurak/Agents-extension install codex-delegator
 npx github:Zzzaurak/Agents-extension install codex-study-mode
 npx github:Zzzaurak/Agents-extension install python-project-design react-frontend-design
 ```
 
 The installer:
 
-- copies plugins into `~/plugins/`, matching the personal marketplace's
+- copies Codex plugins into `~/plugins/`, matching the personal marketplace's
   `./plugins/<name>` source paths;
 - creates or updates `~/.agents/plugins/marketplace.json`;
-- copies skills into `~/.codex/skills/`.
+- copies Codex skills into `~/.codex/skills/`;
+- copies Antigravity plugins into `~/.gemini/config/plugins/`.
 
 Override destinations when needed:
 
 ```bash
 npx github:Zzzaurak/Agents-extension install all --codex-home ~/.codex
 npx github:Zzzaurak/Agents-extension install all --marketplace-root ~/.agents/plugins
+npx github:Zzzaurak/Agents-extension install codex-delegator --antigravity-home ~/.gemini/config
 ```
 
 For a marketplace at `<root>/.agents/plugins`, the installer copies plugins to
@@ -48,7 +52,10 @@ Preview changes without writing files:
 
 ```bash
 npx github:Zzzaurak/Agents-extension install all --dry-run
+npx github:Zzzaurak/Agents-extension uninstall codex-delegator --dry-run
 ```
+
+Use `uninstall <all|item...>` with the same destination flags to remove the installed copies. Uninstall retains native Codex history and bridge caches. Installation stages and validates the package before replacing an existing copy. If a transaction is interrupted, inspect any reported recovery directory or lock before retrying.
 
 ## Configuration
 
@@ -75,6 +82,15 @@ Optional defaults live at:
 ```
 
 Use `opencode-delegator/assets/opencode-delegator.env.example` as the field reference. The plugin also works without this file and will use opencode's own defaults.
+
+### Codex Delegator (Antigravity Plugin)
+
+Install Python 3.10+ on macOS or Linux and sign in to the official local Codex CLI. The bridge probes the installed CLI's capabilities dynamically.
+
+- Checks native and bridge session history for the project before delegation, then reads and resumes a confirmed related session by ID.
+- Uses the current checkout by default. Explicit `--branch` uses `git switch`, and a managed worktree is opt-in for new writable tasks.
+- Defaults to full access for `run`, supports the independent `--readonly-task` contract and Git verification, and inherits recorded sandbox restrictions on resume.
+- Verifies numbered Chinese reports against CLI events and Git evidence. See the [plugin guide](codex-delegator/README.md) for setup and session handoff.
 
 ### Codex Study Mode
 
@@ -113,6 +129,8 @@ Validate the npm package contents:
 
 ```bash
 npm pack --dry-run
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
+node --check bin/agents-extension.js
 ```
 
 The extension files should not contain API keys, tokens, private PDFs, research notes, or machine-specific absolute paths.

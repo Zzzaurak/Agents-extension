@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodexDelegationReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "summary",
+    "requirements_checklist",
+    "files_modified",
+    "edge_cases_and_wiring",
+    "commands_run",
+    "omissions_or_risks"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "blocked", "failed"],
+      "description": "本次任务的整体完成状态"
+    },
+    "summary": {
+      "type": "string",
+      "description": "用简洁清晰的中文概括本次完成了什么、核心实现思路与最终结果"
+    },
+    "requirements_checklist": {
+      "type": "array",
+      "description": "逐条核对需求契约中的显式要求与隐含工程要求",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "item", "status", "evidence"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "派发前冻结的验收编号，例如 REQ-1"
+          },
+          "item": {
+            "type": "string",
+            "description": "需求或验收条款描述（中文）"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["done", "skipped", "blocked"]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "用中文说明对应的代码位置、符号或验证证据"
+          }
+        }
+      }
+    },
+    "files_modified": {
+      "type": "array",
+      "description": "本次实际新增、修改或删除的文件列表",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "change_type", "summary"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "相对项目根目录的文件路径"
+          },
+          "change_type": {
+            "type": "string",
+            "enum": ["created", "modified", "deleted"]
+          },
+          "summary": {
+            "type": "string",
+            "description": "用中文简述该文件改了什么以及原因"
+          }
+        }
+      }
+    },
+    "edge_cases_and_wiring": {
+      "type": "array",
+      "description": "用中文列出已处理的边界情况、异常分支以及调用方/导出/配置同步点",
+      "items": {
+        "type": "string"
+      }
+    },
+    "commands_run": {
+      "type": "array",
+      "description": "实际运行过的检查、构建或测试命令及真实退出码和结果摘要",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "exit_code", "result_summary"],
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "result_summary": {
+            "type": "string",
+            "description": "用中文简述真实输出与通过/失败统计"
+          }
+        }
+      }
+    },
+    "omissions_or_risks": {
+      "type": "array",
+      "description": "如实列出尚未完成、无法验证或存在风险的项（完全完成则为空数组）",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
